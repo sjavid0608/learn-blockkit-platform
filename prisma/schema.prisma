@@ -1,0 +1,125 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  name      String?
+  role      String     @default("user")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  sessions  Session[]
+  enrollments Enrollment[]
+}
+
+model Session {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  description String?
+  startDate DateTime
+  endDate   DateTime
+  status    String     @default("draft")
+  metadata  String     @default("{}")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model SlackChannel {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  channelId String
+  description String?
+  isActive  Boolean    @default(true)
+  metadata  String     @default("{}")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  blockkits BlockKit[]
+}
+
+model BlockKit {
+  id        String     @id @default(cuid())
+  name      String
+  description String?
+  blocks    String     @default("[]")
+  channelId String
+  channel   SlackChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  status    String     @default("draft")
+  version   Int        @default(1)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  publications Publication[]
+}
+
+model Publication {
+  id        String     @id @default(cuid())
+  blockKitId String
+  blockkit  BlockKit   @relation(fields: [blockKitId], references: [id], onDelete: Cascade)
+  channelId String
+  messageId String?
+  status    String     @default("pending")
+  publishedAt DateTime?
+  metadata  String     @default("{}")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Enrollment {
+  id        String     @id @default(cuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId String
+  status    String     @default("active")
+  progress  Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Tag {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  color     String     @default("#000000")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  description String?
+  icon      String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model AuditLog {
+  id        String     @id @default(cuid())
+  action    String
+  resource  String
+  resourceId String?
+  userId    String?
+  changes   String     @default("{}")
+  createdAt DateTime   @default(now())
+}
+
+model SyncJob {
+  id        String     @id @default(cuid())
+  name      String
+  status    String     @default("pending")
+  lastRun   DateTime?
+  nextRun   DateTime?
+  metadata  String     @default("{}")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
