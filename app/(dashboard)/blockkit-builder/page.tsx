@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { generateBlockKitFromSession, SessionData } from '@/lib/blockkit/generator';
 import { BLOCKKIT_TEMPLATES } from '@/lib/blockkit/templates';
 import BlockKitPreview from '@/components/blockkit/BlockKitPreview';
+import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 interface BlockKit {
   id: string;
@@ -195,7 +196,6 @@ export default function BlockKitBuilderPage() {
       const data = await response.json();
       setMessage({ type: 'success', text: `Published to ${data.publications.length} channel(s) successfully!` });
 
-      // Refresh publications
       const pubsRes = await fetch('/api/publications');
       const pubsData = await pubsRes.json();
       setPublications(Array.isArray(pubsData) ? pubsData : []);
@@ -208,9 +208,9 @@ export default function BlockKitBuilderPage() {
   };
 
   const titleStyle: React.CSSProperties = {
-    fontSize: '28px',
+    fontSize: SF_TYPOGRAPHY.fontSize.title,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '30px',
   };
 
@@ -221,48 +221,50 @@ export default function BlockKitBuilderPage() {
   };
 
   const sectionStyle: React.CSSProperties = {
-    backgroundColor: 'white',
-    borderRadius: '8px',
-    padding: '24px',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+    backgroundColor: SF_COLORS.cardBackground,
+    borderRadius: SF_BORDER_RADIUS.medium,
+    padding: SF_SPACING.xl,
+    boxShadow: SF_SHADOWS.card,
+    border: `1px solid ${SF_COLORS.border}`,
   };
 
   const sectionTitleStyle: React.CSSProperties = {
-    fontSize: '18px',
+    fontSize: SF_TYPOGRAPHY.fontSize.heading,
     fontWeight: '600',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '20px',
   };
 
   const formGroupStyle: React.CSSProperties = {
-    marginBottom: '16px',
+    marginBottom: SF_SPACING.lg,
   };
 
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    marginBottom: '8px',
-    fontSize: '14px',
+    marginBottom: SF_SPACING.sm,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '500',
-    color: '#374151',
+    color: SF_COLORS.textPrimary,
   };
 
   const selectStyle: React.CSSProperties = {
     width: '100%',
     padding: '10px 12px',
-    border: '1px solid #d1d5db',
-    borderRadius: '4px',
-    fontSize: '14px',
+    border: `1px solid ${SF_COLORS.border}`,
+    borderRadius: SF_BORDER_RADIUS.small,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     boxSizing: 'border-box',
-    backgroundColor: 'white',
+    backgroundColor: SF_COLORS.cardBackground,
+    color: SF_COLORS.textPrimary,
   };
 
   const buttonStyle: React.CSSProperties = {
-    backgroundColor: '#0070f3',
+    backgroundColor: SF_COLORS.primary,
     color: 'white',
     border: 'none',
-    borderRadius: '4px',
+    borderRadius: SF_BORDER_RADIUS.small,
     padding: '10px 20px',
-    fontSize: '14px',
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '600',
     cursor: 'pointer',
     marginRight: '10px',
@@ -270,13 +272,13 @@ export default function BlockKitBuilderPage() {
 
   const secondaryButtonStyle: React.CSSProperties = {
     ...buttonStyle,
-    backgroundColor: '#10b981',
+    backgroundColor: SF_COLORS.success,
   };
 
   const publishButtonStyle: React.CSSProperties = {
     ...buttonStyle,
-    backgroundColor: '#7c3aed',
-    marginTop: '12px',
+    backgroundColor: SF_COLORS.accent,
+    marginTop: SF_SPACING.md,
   };
 
   const listStyle: React.CSSProperties = {
@@ -285,75 +287,77 @@ export default function BlockKitBuilderPage() {
   };
 
   const listItemStyle: React.CSSProperties = {
-    backgroundColor: '#f9fafb',
-    border: '1px solid #e5e7eb',
-    borderRadius: '4px',
-    padding: '12px',
-    marginBottom: '12px',
+    backgroundColor: SF_COLORS.background,
+    border: `1px solid ${SF_COLORS.border}`,
+    borderRadius: SF_BORDER_RADIUS.small,
+    padding: SF_SPACING.md,
+    marginBottom: SF_SPACING.md,
   };
 
   const messageStyle: React.CSSProperties = {
     padding: '12px 16px',
-    borderRadius: '4px',
-    marginBottom: '16px',
-    fontSize: '14px',
+    borderRadius: SF_BORDER_RADIUS.small,
+    marginBottom: SF_SPACING.lg,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
   };
 
   const successStyle: React.CSSProperties = {
     ...messageStyle,
-    backgroundColor: '#d1fae5',
-    color: '#065f46',
-    border: '1px solid #6ee7b7',
+    backgroundColor: '#E6F7EE',
+    color: SF_COLORS.success,
+    border: `1px solid ${SF_COLORS.success}`,
   };
 
   const errorStyle: React.CSSProperties = {
     ...messageStyle,
-    backgroundColor: '#fee2e2',
-    color: '#991b1b',
-    border: '1px solid #fca5a5',
+    backgroundColor: '#FDEDED',
+    color: SF_COLORS.error,
+    border: `1px solid ${SF_COLORS.error}`,
   };
 
   const loadingStyle: React.CSSProperties = {
     padding: '40px',
     textAlign: 'center',
-    color: '#6b7280',
+    color: SF_COLORS.textSecondary,
   };
 
   const checkboxContainerStyle: React.CSSProperties = {
     display: 'flex',
     flexDirection: 'column',
-    gap: '8px',
-    marginBottom: '12px',
+    gap: SF_SPACING.sm,
+    marginBottom: SF_SPACING.md,
   };
 
   const checkboxLabelStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    fontSize: '14px',
-    color: '#374151',
+    gap: SF_SPACING.sm,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
+    color: SF_COLORS.textPrimary,
     cursor: 'pointer',
   };
 
   const tableStyle: React.CSSProperties = {
     width: '100%',
     borderCollapse: 'collapse',
-    fontSize: '13px',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
   };
 
   const thStyle: React.CSSProperties = {
     textAlign: 'left',
     padding: '8px 12px',
-    backgroundColor: '#f9fafb',
-    borderBottom: '1px solid #e5e7eb',
+    backgroundColor: SF_COLORS.background,
+    borderBottom: `1px solid ${SF_COLORS.border}`,
     fontWeight: '600',
-    color: '#374151',
+    color: SF_COLORS.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: '0.05em',
   };
 
   const tdStyle: React.CSSProperties = {
     padding: '8px 12px',
-    borderBottom: '1px solid #e5e7eb',
-    color: '#6b7280',
+    borderBottom: `1px solid ${SF_COLORS.border}`,
+    color: SF_COLORS.textSecondary,
   };
 
   if (loading) {
@@ -420,8 +424,8 @@ export default function BlockKitBuilderPage() {
           </div>
 
           {generatedBlocks && (
-            <div style={{ marginTop: '24px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>
+            <div style={{ marginTop: SF_SPACING.xl }}>
+              <h3 style={{ fontSize: SF_TYPOGRAPHY.fontSize.subheading, fontWeight: '600', color: SF_COLORS.textPrimary, marginBottom: SF_SPACING.md }}>
                 Preview
               </h3>
               <BlockKitPreview blocks={generatedBlocks} />
@@ -429,8 +433,8 @@ export default function BlockKitBuilderPage() {
           )}
 
           {lastCreatedBlockKitId && (
-            <div style={{ marginTop: '24px', borderTop: '1px solid #e5e7eb', paddingTop: '20px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>
+            <div style={{ marginTop: SF_SPACING.xl, borderTop: `1px solid ${SF_COLORS.border}`, paddingTop: '20px' }}>
+              <h3 style={{ fontSize: SF_TYPOGRAPHY.fontSize.subheading, fontWeight: '600', color: SF_COLORS.textPrimary, marginBottom: SF_SPACING.md }}>
                 Publish to Slack
               </h3>
 
@@ -438,7 +442,7 @@ export default function BlockKitBuilderPage() {
                 <label style={labelStyle}>Select Channels</label>
                 <div style={checkboxContainerStyle}>
                   {channels.length === 0 ? (
-                    <p style={{ color: '#6b7280', fontSize: '13px' }}>No channels available</p>
+                    <p style={{ color: SF_COLORS.textSecondary, fontSize: SF_TYPOGRAPHY.fontSize.small }}>No channels available</p>
                   ) : (
                     channels.filter(c => c.isActive).map((channel) => (
                       <label key={channel.id} style={checkboxLabelStyle}>
@@ -468,18 +472,18 @@ export default function BlockKitBuilderPage() {
         <div style={sectionStyle}>
           <h2 style={sectionTitleStyle}>BlockKit Library ({blockkits.length})</h2>
           {blockkits.length === 0 ? (
-            <p style={{ color: '#6b7280' }}>No BlockKits created yet</p>
+            <p style={{ color: SF_COLORS.textSecondary }}>No BlockKits created yet</p>
           ) : (
             <ul style={listStyle}>
               {blockkits.map((kit) => (
                 <li key={kit.id} style={listItemStyle}>
-                  <div style={{ fontWeight: '600', color: '#1f2937' }}>{kit.name}</div>
+                  <div style={{ fontWeight: '600', color: SF_COLORS.textPrimary }}>{kit.name}</div>
                   {kit.description && (
-                    <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '4px' }}>
+                    <div style={{ fontSize: SF_TYPOGRAPHY.fontSize.small, color: SF_COLORS.textSecondary, marginTop: '4px' }}>
                       {kit.description}
                     </div>
                   )}
-                  <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '4px' }}>
+                  <div style={{ fontSize: SF_TYPOGRAPHY.fontSize.small, color: SF_COLORS.textSecondary, marginTop: '4px' }}>
                     v{kit.version} &bull; {kit.status}
                   </div>
                 </li>
@@ -488,16 +492,16 @@ export default function BlockKitBuilderPage() {
           )}
 
           {generatedBlocks && (
-            <div style={{ marginTop: '24px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#1f2937', marginBottom: '12px' }}>
+            <div style={{ marginTop: SF_SPACING.xl }}>
+              <h3 style={{ fontSize: SF_TYPOGRAPHY.fontSize.subheading, fontWeight: '600', color: SF_COLORS.textPrimary, marginBottom: SF_SPACING.md }}>
                 Generated JSON
               </h3>
               <pre
                 style={{
-                  backgroundColor: '#f3f4f6',
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '4px',
-                  padding: '12px',
+                  backgroundColor: SF_COLORS.background,
+                  border: `1px solid ${SF_COLORS.border}`,
+                  borderRadius: SF_BORDER_RADIUS.small,
+                  padding: SF_SPACING.md,
                   fontSize: '11px',
                   overflow: 'auto',
                   maxHeight: '400px',
@@ -534,10 +538,10 @@ export default function BlockKitBuilderPage() {
                       display: 'inline-block',
                       padding: '2px 8px',
                       borderRadius: '10px',
-                      fontSize: '11px',
+                      fontSize: SF_TYPOGRAPHY.fontSize.small,
                       fontWeight: '600',
-                      backgroundColor: pub.status === 'published' ? '#d1fae5' : '#fef3c7',
-                      color: pub.status === 'published' ? '#065f46' : '#92400e',
+                      backgroundColor: pub.status === 'published' ? '#E6F7EE' : '#FFF3E0',
+                      color: pub.status === 'published' ? SF_COLORS.success : SF_COLORS.warning,
                     }}>
                       {pub.status}
                     </span>

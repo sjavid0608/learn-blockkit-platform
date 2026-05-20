@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 export default function SettingsPage() {
   const [autoSyncEnabled, setAutoSyncEnabled] = useState(true);
@@ -31,28 +32,30 @@ export default function SettingsPage() {
       setIsTriggering(false);
     }
   }
+
   const titleStyle: React.CSSProperties = {
-    fontSize: '28px',
+    fontSize: SF_TYPOGRAPHY.fontSize.title,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '30px',
   };
 
   const sectionStyle: React.CSSProperties = {
-    backgroundColor: 'white',
-    borderRadius: '8px',
-    padding: '24px',
+    backgroundColor: SF_COLORS.cardBackground,
+    borderRadius: SF_BORDER_RADIUS.medium,
+    padding: SF_SPACING.xl,
     marginBottom: '20px',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+    boxShadow: SF_SHADOWS.card,
+    border: `1px solid ${SF_COLORS.border}`,
   };
 
   const sectionTitleStyle: React.CSSProperties = {
-    fontSize: '18px',
+    fontSize: SF_TYPOGRAPHY.fontSize.heading,
     fontWeight: '600',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '20px',
-    borderBottom: '1px solid #e5e7eb',
-    paddingBottom: '12px',
+    borderBottom: `1px solid ${SF_COLORS.border}`,
+    paddingBottom: SF_SPACING.md,
   };
 
   const formGroupStyle: React.CSSProperties = {
@@ -61,19 +64,20 @@ export default function SettingsPage() {
 
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    marginBottom: '8px',
-    fontSize: '14px',
+    marginBottom: SF_SPACING.sm,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '500',
-    color: '#374151',
+    color: SF_COLORS.textPrimary,
   };
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
     padding: '10px 12px',
-    border: '1px solid #d1d5db',
-    borderRadius: '4px',
-    fontSize: '14px',
+    border: `1px solid ${SF_COLORS.border}`,
+    borderRadius: SF_BORDER_RADIUS.small,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     boxSizing: 'border-box',
+    color: SF_COLORS.textPrimary,
   };
 
   const selectStyle: React.CSSProperties = {
@@ -81,12 +85,12 @@ export default function SettingsPage() {
   };
 
   const buttonStyle: React.CSSProperties = {
-    backgroundColor: '#0070f3',
+    backgroundColor: SF_COLORS.primary,
     color: 'white',
     border: 'none',
-    borderRadius: '4px',
+    borderRadius: SF_BORDER_RADIUS.small,
     padding: '10px 20px',
-    fontSize: '14px',
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '600',
     cursor: 'pointer',
   };
@@ -94,13 +98,14 @@ export default function SettingsPage() {
   const toggleStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
-    gap: '12px',
+    gap: SF_SPACING.md,
   };
 
   const checkboxStyle: React.CSSProperties = {
     width: '18px',
     height: '18px',
     cursor: 'pointer',
+    accentColor: SF_COLORS.primary,
   };
 
   return (
@@ -144,11 +149,11 @@ export default function SettingsPage() {
         <h2 style={sectionTitleStyle}>Notifications</h2>
         <div style={{ ...formGroupStyle, ...toggleStyle }}>
           <input type="checkbox" style={checkboxStyle} defaultChecked />
-          <label style={{ margin: 0 }}>Email notifications for new sessions</label>
+          <label style={{ margin: 0, color: SF_COLORS.textPrimary }}>Email notifications for new sessions</label>
         </div>
         <div style={{ ...formGroupStyle, ...toggleStyle }}>
           <input type="checkbox" style={checkboxStyle} defaultChecked />
-          <label style={{ margin: 0 }}>Slack integration enabled</label>
+          <label style={{ margin: 0, color: SF_COLORS.textPrimary }}>Slack integration enabled</label>
         </div>
         <button style={buttonStyle}>Save Preferences</button>
       </div>
@@ -163,7 +168,7 @@ export default function SettingsPage() {
             checked={autoSyncEnabled}
             onChange={(e) => setAutoSyncEnabled(e.target.checked)}
           />
-          <label style={{ margin: 0 }}>Enable Auto-Sync</label>
+          <label style={{ margin: 0, color: SF_COLORS.textPrimary }}>Enable Auto-Sync</label>
         </div>
 
         <div style={formGroupStyle}>
@@ -187,7 +192,7 @@ export default function SettingsPage() {
             checked={autoPublish}
             onChange={(e) => setAutoPublish(e.target.checked)}
           />
-          <label style={{ margin: 0 }}>Auto-Publish to Slack</label>
+          <label style={{ margin: 0, color: SF_COLORS.textPrimary }}>Auto-Publish to Slack</label>
         </div>
 
         <div style={formGroupStyle}>
@@ -203,23 +208,23 @@ export default function SettingsPage() {
           </select>
         </div>
 
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '16px' }}>
+        <div style={{ display: 'flex', gap: SF_SPACING.md, flexWrap: 'wrap', marginTop: SF_SPACING.lg }}>
           <button
-            style={{ ...buttonStyle, backgroundColor: '#2563eb' }}
+            style={{ ...buttonStyle, backgroundColor: SF_COLORS.primary }}
             disabled={isTriggering}
             onClick={() => handleTriggerJob('syncLearnPlusSessions', 'Sync')}
           >
             Run Sync Now
           </button>
           <button
-            style={{ ...buttonStyle, backgroundColor: '#7c3aed' }}
+            style={{ ...buttonStyle, backgroundColor: SF_COLORS.accent }}
             disabled={isTriggering}
             onClick={() => handleTriggerJob('autoGenerateBlockKits', 'Block Kit Generation')}
           >
             Generate Block Kits Now
           </button>
           <button
-            style={{ ...buttonStyle, backgroundColor: '#059669' }}
+            style={{ ...buttonStyle, backgroundColor: SF_COLORS.success }}
             disabled={isTriggering}
             onClick={() => handleTriggerJob('autoPublishToSlack', 'Publish')}
           >
@@ -228,12 +233,12 @@ export default function SettingsPage() {
         </div>
 
         {triggerStatus && (
-          <div style={{ marginTop: '12px', fontSize: '13px', color: triggerStatus.includes('Failed') ? '#dc2626' : '#059669' }}>
+          <div style={{ marginTop: SF_SPACING.md, fontSize: SF_TYPOGRAPHY.fontSize.small, color: triggerStatus.includes('Failed') ? SF_COLORS.error : SF_COLORS.success }}>
             {triggerStatus}
           </div>
         )}
 
-        <div style={{ marginTop: '16px', fontSize: '12px', color: '#6b7280' }}>
+        <div style={{ marginTop: SF_SPACING.lg, fontSize: SF_TYPOGRAPHY.fontSize.small, color: SF_COLORS.textSecondary }}>
           Next sync in {syncFrequency === '6h' ? '6' : syncFrequency === '8h' ? '8' : syncFrequency === '12h' ? '12' : '24'} hours
         </div>
       </div>

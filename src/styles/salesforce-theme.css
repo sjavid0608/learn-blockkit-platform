@@ -1,0 +1,67 @@
+:root {
+  /* Salesforce Brand Colors */
+  --sf-primary: #00A1DF;
+  --sf-secondary: #00396B;
+  --sf-accent: #FF6600;
+  --sf-text-primary: #16325C;
+  --sf-text-secondary: #54698D;
+  --sf-success: #00A550;
+  --sf-warning: #FF9900;
+  --sf-error: #C23030;
+  --sf-background: #F7F9FB;
+  --sf-card-background: #FFFFFF;
+  --sf-border: #E8E9E9;
+
+  /* Typography */
+  --sf-font-family: "Salesforce Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sf-font-size-small: 12px;
+  --sf-font-size-body: 14px;
+  --sf-font-size-subheading: 16px;
+  --sf-font-size-heading: 18px;
+  --sf-font-size-title: 24px;
+
+  /* Spacing */
+  --sf-spacing-xs: 4px;
+  --sf-spacing-sm: 8px;
+  --sf-spacing-md: 12px;
+  --sf-spacing-lg: 16px;
+  --sf-spacing-xl: 24px;
+  --sf-spacing-xxl: 32px;
+
+  /* Shadows */
+  --sf-shadow-card: 0 2px 4px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --sf-shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --sf-shadow-dropdown: 0 8px 16px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08);
+
+  /* Border Radius */
+  --sf-radius-small: 4px;
+  --sf-radius-medium: 8px;
+  --sf-radius-large: 12px;
+}
+
+/* Dark Mode */
+html.dark,
+html[data-theme="dark"],
+[data-theme="dark"] {
+  --sf-primary: #00A1DF;
+  --sf-secondary: #001B2F;
+  --sf-accent: #FF9800;
+  --sf-text-primary: #E0E0E0;
+  --sf-text-secondary: #999999;
+  --sf-success: #00B050;
+  --sf-warning: #FFB900;
+  --sf-error: #FF6B6B;
+  --sf-background: #1A1A1A;
+  --sf-card-background: #242424;
+  --sf-border: #404040;
+
+  /* Additional dark mode styles */
+  color-scheme: dark;
+}
+
+/* Apply smooth transitions */
+html,
+body,
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}

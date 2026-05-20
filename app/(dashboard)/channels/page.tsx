@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 interface Channel {
   id: string;
@@ -42,9 +43,9 @@ export default function ChannelsPage() {
   };
 
   const titleStyle: React.CSSProperties = {
-    fontSize: '28px',
+    fontSize: SF_TYPOGRAPHY.fontSize.title,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '10px',
   };
 
@@ -56,19 +57,19 @@ export default function ChannelsPage() {
   };
 
   const syncButtonStyle: React.CSSProperties = {
-    backgroundColor: '#0070f3',
+    backgroundColor: SF_COLORS.accent,
     color: 'white',
     border: 'none',
-    borderRadius: '4px',
+    borderRadius: SF_BORDER_RADIUS.small,
     padding: '10px 20px',
-    fontSize: '14px',
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '600',
     cursor: 'pointer',
   };
 
   const syncInfoStyle: React.CSSProperties = {
-    fontSize: '12px',
-    color: '#6b7280',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
+    color: SF_COLORS.textSecondary,
     marginTop: '4px',
   };
 
@@ -79,58 +80,61 @@ export default function ChannelsPage() {
   };
 
   const cardStyle: React.CSSProperties = {
-    backgroundColor: 'white',
-    borderRadius: '8px',
+    backgroundColor: SF_COLORS.cardBackground,
+    borderRadius: SF_BORDER_RADIUS.medium,
     padding: '20px',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-    borderLeft: '4px solid #0070f3',
+    boxShadow: SF_SHADOWS.card,
+    borderLeft: `4px solid ${SF_COLORS.primary}`,
+    border: `1px solid ${SF_COLORS.border}`,
+    borderLeftWidth: '4px',
+    borderLeftColor: SF_COLORS.primary,
   };
 
   const channelNameStyle: React.CSSProperties = {
-    fontSize: '18px',
+    fontSize: SF_TYPOGRAPHY.fontSize.heading,
     fontWeight: '600',
-    color: '#1f2937',
-    marginBottom: '8px',
+    color: SF_COLORS.textPrimary,
+    marginBottom: SF_SPACING.sm,
   };
 
   const channelIdStyle: React.CSSProperties = {
-    fontSize: '12px',
-    color: '#9ca3af',
-    marginBottom: '12px',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
+    color: SF_COLORS.textSecondary,
+    marginBottom: SF_SPACING.md,
     fontFamily: 'monospace',
   };
 
   const descriptionStyle: React.CSSProperties = {
-    fontSize: '14px',
-    color: '#6b7280',
-    marginBottom: '12px',
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
+    color: SF_COLORS.textSecondary,
+    marginBottom: SF_SPACING.md,
   };
 
   const statusBadgeStyle: (active: boolean) => React.CSSProperties = (active) => ({
     display: 'inline-block',
     padding: '4px 12px',
     borderRadius: '12px',
-    fontSize: '12px',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
     fontWeight: '600',
-    backgroundColor: active ? '#d1fae5' : '#fee2e2',
-    color: active ? '#065f46' : '#991b1b',
+    backgroundColor: active ? '#E6F7EE' : '#FDEDED',
+    color: active ? SF_COLORS.success : SF_COLORS.error,
   });
 
   const connectedBadgeStyle: React.CSSProperties = {
     display: 'inline-block',
     padding: '4px 12px',
     borderRadius: '12px',
-    fontSize: '12px',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
     fontWeight: '600',
-    backgroundColor: '#dbeafe',
-    color: '#1e40af',
-    marginLeft: '8px',
+    backgroundColor: '#E1F5FE',
+    color: SF_COLORS.primary,
+    marginLeft: SF_SPACING.sm,
   };
 
   const loadingStyle: React.CSSProperties = {
     padding: '40px',
     textAlign: 'center',
-    color: '#6b7280',
+    color: SF_COLORS.textSecondary,
   };
 
   if (loading) {

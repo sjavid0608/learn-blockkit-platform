@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,24 +41,37 @@ export default function LoginPage() {
     justifyContent: 'center',
     alignItems: 'center',
     minHeight: '100vh',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: SF_COLORS.secondary,
+    backgroundImage: `linear-gradient(135deg, ${SF_COLORS.secondary} 0%, #004D8C 50%, ${SF_COLORS.primary} 100%)`,
   };
 
   const cardStyle: React.CSSProperties = {
-    backgroundColor: 'white',
+    backgroundColor: SF_COLORS.cardBackground,
     padding: '40px',
-    borderRadius: '8px',
-    boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
+    borderRadius: SF_BORDER_RADIUS.large,
+    boxShadow: SF_SHADOWS.dropdown,
     width: '100%',
     maxWidth: '400px',
   };
 
-  const titleStyle: React.CSSProperties = {
-    fontSize: '24px',
-    fontWeight: 'bold',
-    marginBottom: '30px',
+  const logoContainerStyle: React.CSSProperties = {
     textAlign: 'center',
-    color: '#333',
+    marginBottom: SF_SPACING.xl,
+  };
+
+  const titleStyle: React.CSSProperties = {
+    fontSize: SF_TYPOGRAPHY.fontSize.title,
+    fontWeight: 'bold',
+    marginBottom: SF_SPACING.sm,
+    textAlign: 'center',
+    color: SF_COLORS.textPrimary,
+  };
+
+  const subtitleStyle: React.CSSProperties = {
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
+    color: SF_COLORS.textSecondary,
+    textAlign: 'center',
+    marginBottom: SF_SPACING.xl,
   };
 
   const formGroupStyle: React.CSSProperties = {
@@ -66,55 +80,60 @@ export default function LoginPage() {
 
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    marginBottom: '8px',
-    fontSize: '14px',
+    marginBottom: SF_SPACING.sm,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '500',
-    color: '#333',
+    color: SF_COLORS.textPrimary,
   };
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
     padding: '10px 12px',
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    fontSize: '14px',
+    border: `1px solid ${SF_COLORS.border}`,
+    borderRadius: SF_BORDER_RADIUS.small,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     boxSizing: 'border-box',
+    color: SF_COLORS.textPrimary,
   };
 
   const buttonStyle: React.CSSProperties = {
     width: '100%',
-    padding: '10px',
-    backgroundColor: '#0070f3',
+    padding: '12px 20px',
+    backgroundColor: SF_COLORS.primary,
     color: 'white',
     border: 'none',
-    borderRadius: '4px',
-    fontSize: '14px',
+    borderRadius: SF_BORDER_RADIUS.small,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '600',
     cursor: isLoading ? 'not-allowed' : 'pointer',
     opacity: isLoading ? 0.6 : 1,
   };
 
   const errorStyle: React.CSSProperties = {
-    color: '#d32f2f',
-    fontSize: '14px',
+    color: SF_COLORS.error,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     marginBottom: '20px',
     textAlign: 'center',
   };
 
   const demoBadgeStyle: React.CSSProperties = {
-    backgroundColor: '#e3f2fd',
-    border: '1px solid #90caf9',
-    borderRadius: '4px',
-    padding: '12px',
+    backgroundColor: '#E1F5FE',
+    border: `1px solid ${SF_COLORS.primary}`,
+    borderRadius: SF_BORDER_RADIUS.small,
+    padding: SF_SPACING.md,
     marginBottom: '20px',
-    fontSize: '13px',
-    color: '#1976d2',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
+    color: SF_COLORS.secondary,
   };
 
   return (
     <div style={containerStyle}>
       <div style={cardStyle}>
+        <div style={logoContainerStyle}>
+          <img src="/salesforce-logo.svg" alt="Learn++ Platform" style={{ height: '40px', marginBottom: SF_SPACING.lg }} />
+        </div>
         <h1 style={titleStyle}>Learn++ Block Kit Platform</h1>
+        <p style={subtitleStyle}>Salesforce Learning Automation</p>
 
         <div style={demoBadgeStyle}>
           Demo credentials pre-filled. Click Sign In to continue.

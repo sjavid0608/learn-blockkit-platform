@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 interface Session {
   id: string;
@@ -32,52 +33,55 @@ export default function SessionsPage() {
   }, []);
 
   const titleStyle: React.CSSProperties = {
-    fontSize: '28px',
+    fontSize: SF_TYPOGRAPHY.fontSize.title,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '30px',
   };
 
   const tableStyle: React.CSSProperties = {
     width: '100%',
     borderCollapse: 'collapse',
-    backgroundColor: 'white',
-    borderRadius: '8px',
+    backgroundColor: SF_COLORS.cardBackground,
+    borderRadius: SF_BORDER_RADIUS.medium,
     overflow: 'hidden',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+    boxShadow: SF_SHADOWS.card,
+    border: `1px solid ${SF_COLORS.border}`,
   };
 
   const thStyle: React.CSSProperties = {
-    backgroundColor: '#f3f4f6',
-    padding: '16px',
+    backgroundColor: SF_COLORS.background,
+    padding: SF_SPACING.lg,
     textAlign: 'left',
-    fontSize: '13px',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
     fontWeight: '600',
-    color: '#6b7280',
-    borderBottom: '1px solid #e5e7eb',
+    color: SF_COLORS.textSecondary,
+    borderBottom: `1px solid ${SF_COLORS.border}`,
+    textTransform: 'uppercase',
+    letterSpacing: '0.05em',
   };
 
   const tdStyle: React.CSSProperties = {
-    padding: '16px',
-    borderBottom: '1px solid #e5e7eb',
-    fontSize: '14px',
-    color: '#1f2937',
+    padding: SF_SPACING.lg,
+    borderBottom: `1px solid ${SF_COLORS.border}`,
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
+    color: SF_COLORS.textPrimary,
   };
 
   const badgeStyle: (status: string) => React.CSSProperties = (status) => ({
     display: 'inline-block',
     padding: '4px 12px',
     borderRadius: '12px',
-    fontSize: '12px',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
     fontWeight: '600',
-    backgroundColor: status === 'active' ? '#d1fae5' : '#fef3c7',
-    color: status === 'active' ? '#065f46' : '#92400e',
+    backgroundColor: status === 'active' ? '#E6F7EE' : '#FFF3E0',
+    color: status === 'active' ? SF_COLORS.success : SF_COLORS.warning,
   });
 
   const loadingStyle: React.CSSProperties = {
     padding: '40px',
     textAlign: 'center',
-    color: '#6b7280',
+    color: SF_COLORS.textSecondary,
   };
 
   if (loading) {

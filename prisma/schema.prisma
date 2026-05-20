@@ -34,6 +34,8 @@ model Session {
   metadata  String     @default("{}")
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
+  enrollments Enrollment[]
+  blockkits BlockKit[]
 }
 
 model SlackChannel {
@@ -45,16 +47,16 @@ model SlackChannel {
   metadata  String     @default("{}")
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
-  blockkits BlockKit[]
+  publications Publication[]
 }
 
 model BlockKit {
   id        String     @id @default(cuid())
+  sessionId String
+  session   Session    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   name      String
   description String?
   blocks    String     @default("[]")
-  channelId String
-  channel   SlackChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
   status    String     @default("draft")
   version   Int        @default(1)
   createdAt DateTime   @default(now())
@@ -67,6 +69,7 @@ model Publication {
   blockKitId String
   blockkit  BlockKit   @relation(fields: [blockKitId], references: [id], onDelete: Cascade)
   channelId String
+  channel   SlackChannel @relation(fields: [channelId], references: [id], onDelete: Cascade)
   messageId String?
   status    String     @default("pending")
   publishedAt DateTime?
@@ -80,6 +83,7 @@ model Enrollment {
   userId    String
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   sessionId String
+  session   Session    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   status    String     @default("active")
   progress  Int        @default(0)
   createdAt DateTime   @default(now())
@@ -122,4 +126,33 @@ model SyncJob {
   metadata  String     @default("{}")
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AutomationRule {
+  id        String     @id @default(cuid())
+  name      String
+  description String?
+  trigger   String     // 'new_session' | 'scheduled_time' | 'seat_threshold'
+  condition String     @default("{}") // JSON conditions
+  action    String     // 'publish' | 'email' | 'remind'
+  targets   String     @default("[]") // JSON array of channel/email targets
+  schedule  String?    // cron expression
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  @@index([trigger])
+  @@index([isActive])
+}
+
+model EngagementLog {
+  id        String     @id @default(cuid())
+  publicationId String
+  userId    String?
+  action    String     // 'click' | 'view'
+  timestamp DateTime   @default(now())
+  @@index([publicationId])
+  @@index([userId])
+  @@index([timestamp])
 }

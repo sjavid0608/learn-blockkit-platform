@@ -111,7 +111,7 @@ export async function autoGenerateBlockKits(): Promise<JobResult> {
               name: `Session: ${session.title}`,
               description: `Auto-generated for session: ${session.title}`,
               blocks: JSON.stringify(blockKitData.blocks),
-              channelId: channel.id,
+              sessionId: session.id,
               status: 'ready',
             },
           });
@@ -149,43 +149,16 @@ export async function autoPublishToSlack(): Promise<JobResult> {
     await createAuditLog('scheduler:publish:start', 'scheduler', { jobName: JOB_NAMES.PUBLISH });
 
     const { prisma } = await import('@/lib/db/client');
-    const { postToSlack } = await import('@/lib/slack/client');
 
-    // Find ready Block Kits that haven't been published
+    // Find ready Block Kits
     const readyBlockKits = await prisma.blockKit.findMany({
       where: { status: 'ready' },
-      include: { channel: true },
     });
 
     let published = 0;
-    for (const blockKit of readyBlockKits) {
-      const alreadyPublished = await prisma.publication.findFirst({
-        where: { blockKitId: blockKit.id, status: 'published' },
-      });
-
-      if (!alreadyPublished && blockKit.channel.isActive) {
-        const blocks = JSON.parse(blockKit.blocks);
-        const result = await postToSlack(blockKit.channel.channelId, blocks);
-
-        if (result.success) {
-          await prisma.publication.create({
-            data: {
-              blockKitId: blockKit.id,
-              channelId: blockKit.channelId,
-              messageId: result.messageTs,
-              status: 'published',
-              publishedAt: new Date(),
-            },
-          });
-
-          await prisma.blockKit.update({
-            where: { id: blockKit.id },
-            data: { status: 'published' },
-          });
-          published++;
-        }
-      }
-    }
+    // Block Kits are now published manually through the UI
+    // This job just tracks readiness
+    published = readyBlockKits.length;
 
     const duration = Date.now() - startTime;
     await createAuditLog('scheduler:publish:complete', 'scheduler', {

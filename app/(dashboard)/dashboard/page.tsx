@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 interface SyncStatus {
   status: string;
@@ -34,7 +35,6 @@ export default function DashboardPage() {
       setSchedulerEnabled(data.enabled);
       const syncJob = data.jobs?.find((j: any) => j.name === 'syncLearnPlusSessions');
       if (syncJob?.schedule) {
-        // Parse cron to get rough next run estimate
         const match = syncJob.schedule.match(/\*\/(\d+)/);
         if (match) {
           setNextSync(`in ${match[1]} hours`);
@@ -91,10 +91,11 @@ export default function DashboardPage() {
   }
 
   const cardStyle: React.CSSProperties = {
-    backgroundColor: 'white',
-    borderRadius: '8px',
-    padding: '24px',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+    backgroundColor: SF_COLORS.cardBackground,
+    borderRadius: SF_BORDER_RADIUS.medium,
+    padding: SF_SPACING.xl,
+    boxShadow: SF_SHADOWS.card,
+    border: `1px solid ${SF_COLORS.border}`,
     cursor: 'pointer',
     transition: 'transform 0.2s, box-shadow 0.2s',
     textDecoration: 'none',
@@ -103,71 +104,72 @@ export default function DashboardPage() {
   const cardHoverStyle: React.CSSProperties = {
     ...cardStyle,
     transform: 'translateY(-2px)',
-    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+    boxShadow: SF_SHADOWS.elevated,
   };
 
   const gridStyle: React.CSSProperties = {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '24px',
+    gap: SF_SPACING.xl,
     marginTop: '30px',
   };
 
   const titleStyle: React.CSSProperties = {
-    fontSize: '28px',
+    fontSize: SF_TYPOGRAPHY.fontSize.title,
     fontWeight: 'bold',
-    color: '#1f2937',
+    color: SF_COLORS.textPrimary,
     marginBottom: '10px',
   };
 
   const subtitleStyle: React.CSSProperties = {
-    fontSize: '14px',
-    color: '#6b7280',
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
+    color: SF_COLORS.textSecondary,
   };
 
   const cardTitleStyle: React.CSSProperties = {
-    fontSize: '18px',
+    fontSize: SF_TYPOGRAPHY.fontSize.heading,
     fontWeight: '600',
-    color: '#1f2937',
-    marginBottom: '8px',
+    color: SF_COLORS.textPrimary,
+    marginBottom: SF_SPACING.sm,
   };
 
   const cardDescriptionStyle: React.CSSProperties = {
-    fontSize: '13px',
-    color: '#6b7280',
+    fontSize: SF_TYPOGRAPHY.fontSize.small,
+    color: SF_COLORS.textSecondary,
     lineHeight: '1.5',
   };
 
   const iconStyle: React.CSSProperties = {
     fontSize: '32px',
-    marginBottom: '12px',
+    marginBottom: SF_SPACING.md,
   };
 
   const syncSectionStyle: React.CSSProperties = {
-    backgroundColor: 'white',
-    borderRadius: '8px',
+    backgroundColor: SF_COLORS.cardBackground,
+    borderRadius: SF_BORDER_RADIUS.medium,
     padding: '20px 24px',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-    marginTop: '24px',
+    boxShadow: SF_SHADOWS.card,
+    border: `1px solid ${SF_COLORS.border}`,
+    marginTop: SF_SPACING.xl,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
-    gap: '12px',
+    gap: SF_SPACING.md,
   };
 
   const syncButtonStyle: React.CSSProperties = {
-    backgroundColor: isSyncing ? '#9ca3af' : '#2563eb',
+    backgroundColor: isSyncing ? SF_COLORS.textSecondary : SF_COLORS.primary,
     color: 'white',
     border: 'none',
-    borderRadius: '6px',
+    borderRadius: SF_BORDER_RADIUS.small,
     padding: '10px 20px',
-    fontSize: '14px',
+    fontSize: SF_TYPOGRAPHY.fontSize.body,
     fontWeight: '500',
     cursor: isSyncing ? 'not-allowed' : 'pointer',
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
+    gap: SF_SPACING.sm,
   };
 
   const cards = [
@@ -187,29 +189,29 @@ export default function DashboardPage() {
 
       <div style={syncSectionStyle}>
         <div>
-          <div style={{ fontSize: '14px', fontWeight: '600', color: '#1f2937', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ fontSize: SF_TYPOGRAPHY.fontSize.body, fontWeight: '600', color: SF_COLORS.textPrimary, marginBottom: '4px', display: 'flex', alignItems: 'center', gap: SF_SPACING.sm }}>
             Learn++ Sync
             {schedulerEnabled && (
-              <span style={{ fontSize: '11px', backgroundColor: '#d1fae5', color: '#065f46', padding: '2px 8px', borderRadius: '10px', fontWeight: '500' }}>
+              <span style={{ fontSize: SF_TYPOGRAPHY.fontSize.small, backgroundColor: '#E6F7EE', color: SF_COLORS.success, padding: '2px 8px', borderRadius: '10px', fontWeight: '500' }}>
                 Auto-sync enabled
               </span>
             )}
           </div>
-          <div style={{ fontSize: '12px', color: '#6b7280' }}>
+          <div style={{ fontSize: SF_TYPOGRAPHY.fontSize.small, color: SF_COLORS.textSecondary }}>
             Last Sync: {getLastSyncLabel()}
             {syncStatus?.status === 'COMPLETED' && syncStatus.stats && (
-              <span style={{ marginLeft: '12px' }}>
+              <span style={{ marginLeft: SF_SPACING.md }}>
                 ({syncStatus.stats.sessionsFound} found, {syncStatus.stats.sessionsCreated} created)
               </span>
             )}
           </div>
           {nextSync && schedulerEnabled && (
-            <div style={{ fontSize: '12px', color: '#6b7280', marginTop: '2px' }}>
-              Next scheduled sync: {nextSync} &middot; <a href="/settings" style={{ color: '#2563eb', textDecoration: 'none' }}>Configure</a>
+            <div style={{ fontSize: SF_TYPOGRAPHY.fontSize.small, color: SF_COLORS.textSecondary, marginTop: '2px' }}>
+              Next scheduled sync: {nextSync} &middot; <a href="/settings" style={{ color: SF_COLORS.primary, textDecoration: 'none' }}>Configure</a>
             </div>
           )}
           {syncMessage && (
-            <div style={{ fontSize: '12px', color: syncMessage.includes('failed') ? '#dc2626' : '#059669', marginTop: '4px' }}>
+            <div style={{ fontSize: SF_TYPOGRAPHY.fontSize.small, color: syncMessage.includes('failed') ? SF_COLORS.error : SF_COLORS.success, marginTop: '4px' }}>
               {syncMessage}
             </div>
           )}

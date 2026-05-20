@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
         name: body.name,
         description: body.description,
         blocks: body.blocks || '[]',
-        channelId: body.channelId,
+        sessionId: body.sessionId,
         status: body.status || 'draft',
       },
     });
