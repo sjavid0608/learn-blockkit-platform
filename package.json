@@ -10,7 +10,7 @@
     "db:seed": "prisma db seed"
   },
   "prisma": {
-    "seed": "tsx seed.ts"
+    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.20.0",
