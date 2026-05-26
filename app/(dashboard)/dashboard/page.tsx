@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { SlackConnectionStatus } from '@/components/slack/SlackConnectionStatus';
 import { SF_COLORS, SF_TYPOGRAPHY, SF_SPACING, SF_SHADOWS, SF_BORDER_RADIUS } from '@/config/salesforce-theme';
 
 interface SyncStatus {
@@ -224,6 +225,13 @@ export default function DashboardPage() {
         </button>
       </div>
 
+      <div style={gridStyle}>
+
+      {/* Slack Connection Status */}
+      <div style={{ marginBottom: SF_SPACING.xl }}>
+        <h2 style={{ ...SF_TYPOGRAPHY.heading, marginBottom: SF_SPACING.lg }}>🔗 Slack Integration</h2>
+        <SlackConnectionStatus />
+      </div>
       <div style={gridStyle}>
         {cards.map((card) => (
           <a
